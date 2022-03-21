@@ -1,4 +1,4 @@
-TweakDB is a static database. It's designed for readonly access.
+TweakDB is a static database. It's designed for readonly access in-game.
 
 It consist of _flats_ and _records_.
 
