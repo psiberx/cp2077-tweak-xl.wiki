@@ -34,9 +34,9 @@ Flats are single values and can be of next types:
   * `array:Vector2`
   * `array:Color`
 
-Flats that don't belong to any record called _free flats_.
-
 Records are groups of named flats (properties).
+
+Flats that don't belong to any record also called _free flats_.
 
 The `TweakDBID` type is used as a _foreign key_ to define relationships between records. 
 
