@@ -1,5 +1,3 @@
-## Documentation
-
 1. [Getting Started](/psiberx/cp2077-tweak-xl/wiki/Getting-Started)
 2. [About TweakDB](/psiberx/cp2077-tweak-xl/wiki/About-TweakDB)
 3. [YAML Tweaks](/psiberx/cp2077-tweak-xl/wiki/YAML-Tweaks)
