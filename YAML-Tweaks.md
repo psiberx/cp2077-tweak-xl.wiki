@@ -311,7 +311,7 @@ Omitted fields will have default values.
 
 ### Quaternion
 
-_Native Type:_ `Quaternion`
+_Native Type:_ `Quaternion`  
 _Field Type:_ `Float`
 
 | Example                               | Mode       | Comment                                     |
@@ -321,7 +321,7 @@ _Field Type:_ `Float`
 
 ### Euler Angles
 
-_Native Type:_ `EulerAngles`
+_Native Type:_ `EulerAngles`  
 _Field Type:_ `Float`
 
 | Example                                 | Mode       | Comment                                     |
@@ -329,9 +329,9 @@ _Field Type:_ `Float`
 | `{ roll: 30.0, pitch: 90.0, yaw: 0.0 }` | _Explicit_ | Full form explicitly defines the structure. |
 | `{ yaw: 150.0 }`                        | _Implicit_ | Short form is allowed in an implicit mode.  |
 
-### Vector3
+### Vector3  
 
-_Native Type:_ `Vector3`
+_Native Type:_ `Vector3`  
 _Field Type:_ `Float`
 
 | Example                       | Mode       | Comment                                     |
@@ -341,7 +341,7 @@ _Field Type:_ `Float`
 
 ### Vector2
 
-_Native Type:_ `Vector2`
+_Native Type:_ `Vector2`  
 _Field Type:_ `Float`
 
 | Example                | Mode       | Comment                                     |
@@ -351,7 +351,7 @@ _Field Type:_ `Float`
 
 ### Color
 
-_Native Type:_ `Color`
+_Native Type:_ `Color`  
 _Field Type:_ `Uint8`
 
 | Example                                        | Mode       | Comment                                     |
