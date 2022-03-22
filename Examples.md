@@ -1,5 +1,27 @@
 ## Static tweaks
 
+### Add new item with vendor stock (template)
+
+`r6/tweaks/MyGlasses.yaml`
+
+```yaml
+Items.MyGlasses_01:
+  $base: Items.GenericFaceClothing
+  entityName: my_glasses_001
+  appearanceName: my_glasses_001_
+  displayName: My-Glasses-01-Name
+  localizedDescription: My-Glasses-01-Desc
+  icon:
+    atlasResourcePath: mod\my_glasses_001.inkatlas
+    atlasPartName: icon_glasses_01
+
+Vendors.wat_lch_clothingshop_01:
+  itemStock:
+    - !append
+      item: Items.MyGlasses_01
+      quantity: [ Vendors.IsPresent ]
+```
+
 ### Make sniper and rifle scopes attachable to handguns
 
 `r6/tweaks/HandgunScopes.yaml`
@@ -29,28 +51,6 @@ Vehicle.vehicle_list.list:
 ```yaml
 PreventionSystem.setup.totalEntitiesLimit: 40
 PreventionSystem.vehicle_spawn_setup.vehicleDespawnDistance: 75.0
-```
-
-### Add new item with vendor stock
-
-`r6/tweaks/MyGlasses.yaml`
-
-```yaml
-Items.MyGlasses_01:
-  $base: Items.GenericFaceClothing
-  entityName: my_glasses_001
-  appearanceName: my_glasses_001_
-  displayName: My-Glasses-01-Name
-  localizedDescription: My-Glasses-01-Desc
-  icon:
-    atlasResourcePath: mod\my_glasses_001.inkatlas
-    atlasPartName: icon_glasses_01
-
-Vendors.wat_lch_clothingshop_01:
-  itemStock:
-    - !append
-      item: Items.MyGlasses_01
-      quantity: [ Vendors.IsPresent ]
 ```
 
 ## Scriptable tweaks
