@@ -140,7 +140,7 @@ Vehicle.v_my_archer_quartz:
 ```
 
 Usually you don't need to use the `$type` attribute to specify the type of the inline record,
-because the type is always known from the property type of the parent record. 
+because the type is always known from the property of the parent record. 
 But you have to use it for polymorphic relationships to create records of derived types:
 
 ```yaml
@@ -453,12 +453,12 @@ While using a [specialized type](#lockey) for localization keys for one half of 
 the game also uses plain strings like `LocKey#1234` for the other half of the records. 
 Originally you can only use numeric primary keys, which are very difficult to maintain 
 and error prone. 
-The loader allows you to use secondary keys in the form `LocKey#Mod-Sec-Key`,
+The loader allows you to use secondary keys in the form `LocKey#My-Sec-Key`,
 and converts them internally to primary keys. 
 
 ### Item icons
 
-Item records use a `iconPath` string property to refer to the icon. 
+Item records use an `iconPath` string property to refer to the icon. 
 This is an example of how icon must be defined originally:
 
 ```yaml
