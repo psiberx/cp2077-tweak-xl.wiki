@@ -52,7 +52,7 @@ Example #1:
 ```swift
 public class EnableMoreSpawns extends ScriptableTweak {
   protected cb func OnApply() -> Void {
-    TweakDBManager.SetFlat(t"PreventionSystem.setup.totalEntitiesLimit", 40.0);
+    TweakDBManager.SetFlat(t"PreventionSystem.setup.totalEntitiesLimit", 40);
   }
 }
 ```
