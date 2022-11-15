@@ -4,21 +4,6 @@
 
 Imports all static tweaks from `r6/tweaks` directory.
 
-#### `TweakXL.ImportDir(dir)`
-
-Imports all static tweaks from a subdirectory. 
-
-```lua
-TweakXL.ImportDir("MyMod")
-```
-
-#### `TweakXL.Import(file)`
-
-Imports a static tweak by the file name.
-
-```lua
-TweakXL.Import("MyMod/Test.yaml")
-```
 
 #### `TweakXL.ExecuteAll()`
 
