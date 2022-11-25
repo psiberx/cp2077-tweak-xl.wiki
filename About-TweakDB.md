@@ -1,4 +1,4 @@
-TweakDB is a static database. It's designed for readonly access in-game.
+TweakDB is a proprietary database from REDengine 4. It's designed for readonly in-game access.
 
 It consist of _flats_ and _records_.
 
