@@ -1,13 +1,10 @@
-## Introduction
-
 This format is based on [YAML](https://yaml.org/spec/1.2.2/).
 
-A tweak file can have any name, but must have a `.yaml` or `.yml` extension.
+Tweak files must have a `.yaml` or `.yml` extension, 
+be placed in the `<Cyberpunk 2077>/r6/tweaks` directory, 
+and can be organized into subdirectories.
 
-To load a tweak file it must be placed in the `<Cyberpunk 2077>/r6/tweaks` directory 
-and can be organized in subdirectories.
-
-At the top level, a tweak file defines named [flats](#flats) and [records](#records).
+At the top level, a tweak file defines [flats](#flats) and [records](#records).
 
 ```yaml
 # Flats
