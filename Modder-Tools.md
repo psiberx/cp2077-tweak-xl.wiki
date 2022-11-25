@@ -1,38 +1,33 @@
-## Console commands
+## Hot Reload
 
-#### `TweakXL.ImportAll()`
+TweakXL supports hot reloading and integrates with [Red Hot Tools](https://github.com/psiberx/cp2077-red-hot-tools) + Visual Studio Code.
 
-Imports all static tweaks from `r6/tweaks` directory.
+## Console
 
+#### `TweakXL.Reload()`
+
+Hot reload all tweaks from `r6/tweaks` and execute scriptable tweaks.
 
 #### `TweakXL.ExecuteAll()`
 
-Executes all scriptable tweaks.
+Execute scriptable tweaks only.
 
 #### `TweakXL.Execute(class)`
 
-Executes a scriptable tweak by the class name.
+Executes a scriptable tweak by class name.
 
 ```lua
 TweakXL.Execute("NoCyberwareEquipReqs")
 ```
 
-#### `TweakXL.Reload()`
-
-Imports all static tweaks and executes all scriptable tweaks.
-
 #### `TweakXL.Version()`
 
-Returns the loader version. 
+Returns the mod version. 
 
 ```lua
 print(TweakXL.Version())
 ```
 
-## Logging
+## Logs
 
-The loader is pretty verbose about all actions. 
-You can find the log file in one of these locations:
-
-- `<Cyberpunk 2077>/red4ext/logs/tweakxl.log`
-- `<Cyberpunk 2077>/red4ext/plugins/TweakXL/TweakXL.log`
+You can find the log file at `<Cyberpunk 2077>/red4ext/plugins/TweakXL/TweakXL.log`.
