@@ -1,24 +1,23 @@
 ## Introduction
 
-The main format for static tweak files is [YAML](https://yaml.org/spec/1.2.2/).
+This format is based on [YAML](https://yaml.org/spec/1.2.2/).
 
 A tweak file can have any name, but must have a `.yaml` or `.yml` extension.
 
-To load a tweak file it must be placed in the `<Cyberpunk 2077>/r6/tweaks` directory.
-You can organize tweak files in subdirectories.
-The loader recursively searches for all files with supported extensions in this directory.
+To load a tweak file it must be placed in the `<Cyberpunk 2077>/r6/tweaks` directory 
+and can be organized in subdirectories.
 
 At the top level, a tweak file defines named [flats](#flats) and [records](#records).
 
 ```yaml
-# Free flats examples
+# Flats
 FreeCameraParams.baseSpeed: 10.0
 timeSystem.netrunnerBreach.easeInCurve: DiveEaseIn
 
-# A record example
+# Record
 Items.Preset_Katana_Default:
-  mass: 20.0
   quality: Quality.Random
+  mass: 20.0
 ```
 
 ## Flats
@@ -49,12 +48,18 @@ To define the type of the new flat you must use an [explicit value format](#expl
 ### Edit existing record
 
 To change the properties of a record, you need to use record name to refer it, 
-and then assign values to the individual properties: 
+and assign values to the individual properties: 
 
 ```yaml
 Vehicle.v_standard2_archer_bandit_player:
   trafficSuspension: Vehicle.TrafficSuspension_Sport
   enableDestruction: false
+```
+
+To change a single property of a record you can use a full property name:
+
+```yaml
+Items.ReversePowerInductor.mass: 1.5
 ```
 
 ### Create new record
@@ -74,7 +79,7 @@ All unspecified properties will be filled with default values.
 
 The type name can be in any of the following forms:
 
-| Form        | Example                   | Comment                                          |
+| Form        | Value                     | Comment                                          |
 |:------------|:--------------------------|:-------------------------------------------------|
 | Base name   | `Clothing`                | Used in tools such as WolvenKit and this loader. |
 | Script name | `Clothing_Record`         | Used in redscript.                               |
@@ -202,7 +207,7 @@ The benefit of the _implicit_ format is simplicity. It's easier to read and edit
 
 _Native Type:_ `Int32`
 
-| Example  | Mode       | Comment                   |
+| Value    | Mode       | Comment                   |
 |:---------|:-----------|:--------------------------|
 | `220`    | _Explicit_ | Positive decimal integer. |
 | `-1`     | _Explicit_ | Negative decimal integer. |
@@ -212,7 +217,7 @@ _Native Type:_ `Int32`
 
 _Native Type:_ `Float`
 
-| Example | Mode       | Comment                                                                  |
+| Value   | Mode       | Comment                                                                  |
 |:--------|:-----------|:-------------------------------------------------------------------------|
 | `50.0`  | _Explicit_ | Positive float.                                                          |
 | `-7.25` | _Explicit_ | Negative float.                                                          |
@@ -222,7 +227,7 @@ _Native Type:_ `Float`
 
 _Native Type:_ `Bool`
 
-| Example | Mode       |
+| Value   | Mode       |
 |:--------|:-----------|
 | `true`  | _Explicit_ |
 | `false` | _Explicit_ |
@@ -231,19 +236,20 @@ _Native Type:_ `Bool`
 
 _Native Type:_ `String`
 
-| Example                 | Mode       | Comment                                                 |
+| Value                   | Mode       | Comment                                                 |
 |:------------------------|:-----------|:--------------------------------------------------------|
 | `"This is a string"`    | _Explicit_ | Regular string.                                         |
 | `"Quoted \\ backslash"` | _Explicit_ | Quoted strings require escaping.                        |
 | `This can be a string`  | _Implicit_ | Unquoted text can be a string depending on the context. |
 | `Unquoted \ backslash`  | _Implicit_ | Unquoted strings don't support escape sequences.        |
 
-### Name
+### CName
 
 _Native Type:_ `CName`
 
-| Example          | Mode       | Comment                                               |
+| Value            | Mode       | Comment                                               |
 |:-----------------|:-----------|:------------------------------------------------------|
+| `None`           | _Explicit_ | Defines empty name.                                   |
 | `n"Thing"`       | _Explicit_ | Redscript style.                                      |
 | `CName("Thing")` | _Explicit_ | CET style.                                            |
 | `Thing`          | _Implicit_ | Unquoted text can be a name depending on the context. |
@@ -252,22 +258,25 @@ _Native Type:_ `CName`
 
 _Native Type:_ `TweakDBID`
 
-| Example                     | Mode       | Comment                                              |
+| Value                       | Mode       | Comment                                              |
 |:----------------------------|:-----------|:-----------------------------------------------------|
+| `None`                      | _Explicit_ | Defines empty ID.                                    |
 | `t"Package.Item"`           | _Explicit_ | Redscript style.                                     |
 | `TweakDBID("Package.Item")` | _Explicit_ | CET style.                                           |
-| `<TDBID:12AB56CD:1F>`       | _Explicit_ | Defines ID using hash value.                         |
+| `<TDBID:12AB56CD:1F>`       | _Explicit_ | Debug style using hash value.                        |
 | `Package.Item`              | _Implicit_ | Unquoted text can be an ID depending on the context. |
 
 ### LocKey
 
 _Native Type:_ `gamedataLocKeyWrapper`
 
-| Example                       | Mode       | Comment                                                 |
+| Value                         | Mode       | Comment                                                 |
 |:------------------------------|:-----------|:--------------------------------------------------------|
 | `l"Secondary-Loc-Key"`        | _Explicit_ | Redscript style (not supported by redscript).           |
 | `LocKey("Secondary-Loc-Key")` | _Explicit_ | CET style using secondary key.                          |
 | `LocKey(12345)`               | _Explicit_ | CET style using primary key.                            |
+| `LocKey#Secondary-Loc-Key`    | _Explicit_ | REDengine style using secondary key.                    |
+| `LocKey#12345`                | _Explicit_ | REDengine style using primary key.                      |
 | `Secondary-Loc-Key`           | _Implicit_ | Unquoted text can be a key depending on the context.    |
 | `12345`                       | _Implicit_ | Unquoted integer can be a key depending on the context. |
 
@@ -275,7 +284,7 @@ _Native Type:_ `gamedataLocKeyWrapper`
 
 _Native Type:_ `raRef:CResource`
 
-| Example                          | Mode       | Comment                                                  |
+| Value                            | Mode       | Comment                                                  |
 |:---------------------------------|:-----------|:---------------------------------------------------------|
 | `r"path\to\resource.ext"`        | _Explicit_ | Redscript style.                                         |
 | `ResRef("path\to\resource.ext")` | _Explicit_ | CET style using path.                                    |
@@ -314,7 +323,7 @@ Omitted fields will have default values.
 _Native Type:_ `Quaternion`  
 _Field Type:_ `Float`
 
-| Example                               | Mode       | Comment                                     |
+| Value                                 | Mode       | Comment                                     |
 |:--------------------------------------|:-----------|:--------------------------------------------|
 | `{ i: 0.0, j: 0.0, k: -0.9, r: 0.4 }` | _Explicit_ | Full form explicitly defines the structure. |
 | `{ k: 0.1, r: 0.2 }`                  | _Implicit_ | Short form is allowed in an implicit mode.  |
@@ -324,7 +333,7 @@ _Field Type:_ `Float`
 _Native Type:_ `EulerAngles`  
 _Field Type:_ `Float`
 
-| Example                                 | Mode       | Comment                                     |
+| Value                                   | Mode       | Comment                                     |
 |:----------------------------------------|:-----------|:--------------------------------------------|
 | `{ roll: 30.0, pitch: 90.0, yaw: 0.0 }` | _Explicit_ | Full form explicitly defines the structure. |
 | `{ yaw: 150.0 }`                        | _Implicit_ | Short form is allowed in an implicit mode.  |
@@ -334,7 +343,7 @@ _Field Type:_ `Float`
 _Native Type:_ `Vector3`  
 _Field Type:_ `Float`
 
-| Example                       | Mode       | Comment                                     |
+| Value                         | Mode       | Comment                                     |
 |:------------------------------|:-----------|:--------------------------------------------|
 | `{ x: 0.5, y: -0.8, z: 0.0 }` | _Explicit_ | Full form explicitly defines the structure. |
 | `{ z: 2.0 }`                  | _Implicit_ | Short form is allowed in an implicit mode.. |
@@ -344,7 +353,7 @@ _Field Type:_ `Float`
 _Native Type:_ `Vector2`  
 _Field Type:_ `Float`
 
-| Example                | Mode       | Comment                                     |
+| Value                  | Mode       | Comment                                     |
 |:-----------------------|:-----------|:--------------------------------------------|
 | `{ x: 20.0, y: 40.0 }` | _Explicit_ | Full form explicitly defines the structure. |
 | `{ x: 250.0 }`         | _Implicit_ | Short form is allowed in an implicit mode.  |
@@ -354,7 +363,7 @@ _Field Type:_ `Float`
 _Native Type:_ `Color`  
 _Field Type:_ `Uint8`
 
-| Example                                        | Mode       | Comment                                     |
+| Value                                          | Mode       | Comment                                     |
 |:-----------------------------------------------|:-----------|:--------------------------------------------|
 | `{ red: 51, green: 102, blue: 0, alpha: 255 }` | _Explicit_ | Full form explicitly defines the structure. |
 | `{ red: 255, alpha: 127 }`                     | _Implicit_ | Short form is allowed in an implicit mode.  |
@@ -381,7 +390,7 @@ Tweak.array:
 Array elements can be of any [scalar](#scalars) or [structure](#structures) type.
 Arrays are homogeneous, and the element type is defined by the first element.
 
-| Example                    | Mode       | Comment                                                           |
+| Value                      | Mode       | Comment                                                           |
 |:---------------------------|:-----------|:------------------------------------------------------------------|
 | `[ 1.0, 2.0, 3.0 ]`        | _Explicit_ | Array of floats.                                                  |
 | `[ { x: 0.5, y: 0.5 } ]`   | _Explicit_ | Array of `Vector2` structures.                                    |
@@ -391,40 +400,53 @@ Arrays are homogeneous, and the element type is defined by the first element.
 
 ### Array operations
 
-Existing arrays can be mutated using operations. 
+Existing and inherited arrays can be mutated instead of replaced. 
 
-#### Add element
+#### Adding elements
 
-_Syntax:_ `!append {Value}`
+_Syntax:_ `!append {value}` `!prepend {value}`
+
+Adds an element to the end or beginning of target array.
 
 ```yaml
 Vehicle.vehicle_list.list:
-  - !append Vehicle.v_012_corpo_suv
+  - !prepend Vehicle.v_012_corpo_suv
   - !append Vehicle.v_standard25_villefort_columbus_corpo
 ```
 
-#### Add unique element
+#### Adding unique elements
 
-_Syntax:_ `!append-once {Value}`
+_Syntax:_ `!append-once {value}` `!prepend-once {value}`
 
-Adds an element if it's not already in the array.
+Adds an element to the end or beginning of target array if it doesn't exist.
 
 ```yaml
 Vehicle.vehicle_list.list:
   - !append-once Vehicle.v_standard2_villefort_cortes_police
 ```
 
-#### Add elements from another array
+#### Merging arrays
 
-_Syntax:_ `!append-from {TweakDBID}`
+_Syntax:_ `!append-from {array}` `!prepend-from {array}`
 
-Adds all elements from another array, discarding duplicates.
-The source array can be any free flat or record property.
+Add all elements from another array to the end or beginning of target array, discarding duplicates.
+The source array can be any flat or record property defined as `TweakDBID`.
 
 ```yaml
 Items.RiflePossibleScopesList:
   itemPartList:
     - !append-from Items.SniperPossibleScopesList.itemPartList
+```
+
+#### Removing elements
+
+_Syntax:_ `!remove {value}`
+
+Removes an element from target array.
+
+```yaml
+Items.w_silencer_01.statModifiers:
+  - !remove Items.SilencerBase_inline1
 ```
 
 ## Anchors and aliases
@@ -447,14 +469,15 @@ Vendors.wbr_jpn_clothingshop_01: *AddToVendor
 
 ## Magic tweaks
 
-### String localization keys
+### Localization keys
 
-While using a [specialized type](#lockey) for localization keys for one half of the records, 
-the game also uses plain strings like `LocKey#1234` for the other half of the records. 
-Originally you can only use numeric primary keys, which are very difficult to maintain 
-and error prone. 
-The loader allows you to use secondary keys in the form `LocKey#My-Sec-Key`,
-and converts them internally to primary keys. 
+While using a [specialized type](#lockey) for one half of the data, 
+the game also uses plain strings like `LocKey#1234` for the other half. 
+Originally you have to keep in mind the type of property to select the appropriate format,
+and can only use numeric primary keys, which are very difficult to maintain and error prone.
+
+TweakXL allows you to use any [localization key](#lockey) explicit format 
+regardless of property type. 
 
 ### Item icons
 
@@ -472,7 +495,7 @@ Items.MyItem:
   iconPath: MyItemIcon 
 ```
 
-The loader simplifies this using inline syntax:
+TweakXL simplifies this using inline syntax:
 
 ```yaml
 Items.MyItem:
@@ -481,5 +504,5 @@ Items.MyItem:
     atlasPartName: icon_my_item
 ```
 
-The loader will create a `UIIcon` record, generate a correct name, and fill `iconPath` property. 
+TweakXL will create a `UIIcon` record, generate a correct name, and fill `iconPath` property. 
 So you don't have to define an extra record for each item and maintain an extra set of names.
