@@ -1,8 +1,10 @@
-This format is based on [YAML](https://yaml.org/spec/1.2.2/).
+## Introduction
+
+TweakXL supports [YAML](https://yaml.org/spec/1.2.2/) based format to define TweakDB data.
 
 Tweak files must have a `.yaml` or `.yml` extension, 
 be placed in the `<Cyberpunk 2077>/r6/tweaks` directory, 
-and can be organized into subdirectories.
+and can be organized using subdirectories.
 
 At the top level, a tweak file defines [flats](#flats) and [records](#records).
 
@@ -21,7 +23,7 @@ Items.Preset_Katana_Default:
 
 Flats can be [scalars](#scalars), [structures](#structures) or [arrays](#arrays).
 
-### Edit existing flat
+### Editing flats
  
 Assigning the value to flat is trivial, you just need its name and a compatible value:
 
@@ -29,7 +31,7 @@ Assigning the value to flat is trivial, you just need its name and a compatible 
 PreventionSystem.setup.totalEntitiesLimit: 40
 ```
 
-### Create new flat
+### Creating flats
 
 Using a name that doesn't exist, you can create new flats:
 
@@ -38,11 +40,11 @@ MySystem.triggerState: n"Combat"
 MySystem.probabilities: [ 0.2, 0.5, 0.3 ]
 ```
 
-To define the type of the new flat you must use an [explicit value format](#explicit-and-implicit-formats).
+You must use an [explicit value format](#explicit-and-implicit-formats) to specify the type of the new flat.
 
 ## Records
 
-### Edit existing record
+### Editing records
 
 To change the properties of a record, you need to use record name to refer it, 
 and assign values to the individual properties: 
@@ -59,10 +61,10 @@ To change a single property of a record you can use a full property name:
 Items.ReversePowerInductor.mass: 1.5
 ```
 
-### Create new record
+### Creating records
 
-To create a record you need to choose a non-existent name and use the `$type` attribute 
-to specify the type of the new record:
+To create a record you need to choose a non-existent name and use `$type` attribute 
+to specify the type name:
 
 ```yaml
 Items.MyGlasses_01:
@@ -72,7 +74,7 @@ Items.MyGlasses_01:
   displayName: MyMod-Glasses-01-Name
 ```
 
-All unspecified properties will be filled with default values.
+Unspecified properties will be filled with default values.
 
 The type name can be in any of the following forms:
 
@@ -82,16 +84,17 @@ The type name can be in any of the following forms:
 | Script name | `Clothing_Record`         | Used in redscript.                               |
 | Native name | `gamedataClothing_Record` | Used in CET and RED4ext.                         |
 
-### Clone existing record
+### Cloning records
 
-For very complex record types, such as items or vehicles with hundreds of properties and related records, 
-it can be very difficult to set up a record from scratch. In this case, it's more convenient to copy 
-an existing record and use it as the base for a new record. To clone an existing record, you must use 
-the `$base` attribute to specify the source record:
+For complex records, such as items or vehicles with hundreds of properties and relations, 
+it can be very difficult to set up a record from scratch. 
+In this case, it's more convenient to clone an already existing record. 
+
+To clone a record, you must use `$base` attribute to specify the name of the source record:
 
 ```yaml
 Items.MyGlasses_01:
-  $base: Items.GenericFaceClothing # Prefills most of the properties
+  $base: Items.GenericFaceClothing
   entityName: my_mod_item_01
   appearanceName: my_mod_item_01_
   displayName: MyMod-Glasses-01-Name
@@ -99,8 +102,8 @@ Items.MyGlasses_01:
 
 ### Inline records
 
-One way to work with related records is to define all the necessary records 
-and then use the record names to create relationships:
+One way to work with related records is to define all the records separately 
+and use record names to define relationships:
 
 ```yaml
 # Create UI data
@@ -131,7 +134,7 @@ Vehicle.v_my_archer_quartz:
     productionYear: 2041-2077
 ```
 
-You can also use the `$base` attribute to create an inline record by cloning another record:
+You can also use `$base` for inline records:
 
 ```yaml
 Vehicle.v_my_archer_quartz:
@@ -141,9 +144,9 @@ Vehicle.v_my_archer_quartz:
     horsepower: 250.0
 ```
 
-Usually you don't need to use the `$type` attribute to specify the type of the inline record,
-because the type is always known from the property of the parent record. 
-But you have to use it for polymorphic relationships to create records of derived types:
+Usually you don't need to specify the type of the inline record with `$type`,
+because it's already known from the property type of the parent record. 
+But you have to use it for polymorphic relationships:
 
 ```yaml
 Items.MyWeapon:
@@ -164,7 +167,7 @@ Most types allow multiple formats for defining values,
 which can be divided into _explicit_ and _implicit_ formats. 
 
 The _explicit_ format unambiguously defines the type of a value. It may be used in any context, 
-and must be used in contexts where the expected value type cannot be determined by the loader.
+and must be used in contexts where the expected value type cannot be determined.
 
 This is an example of defining a flat of `CName` type using the _explicit_ format:
 
@@ -178,7 +181,7 @@ The result of this statement depends on what `Tweak.variable` is:
 - If it doesn't exist, then new flat of type `CName` will be created.
 
 The _implicit_ format doesn't imply a value type. 
-It can only be used when the expected value type is known to the loader.
+It can only be used when the expected type is known.
 
 This is a similar example using the _implicit_ format:
 
@@ -186,17 +189,17 @@ This is a similar example using the _implicit_ format:
 Tweak.variable: Value
 ```
 
-This statement also depends on what `Tweak.variable` is, but the logic is different:
+This statement also depends on what `Tweak.variable` is but the result is different:
 - If it exists and is of `CName` type, then `Value` will be treated as a name `CName("Value")`.
 - If it exists and is of `String` type, then `Value` will be treated as a string `"Value"`.
-- If it doesn't exist, an error will be thrown that `Value` is ambiguous 
-  and the type cannot be detemined to create a new flat.
+- If it doesn't exist, an error will be thrown that `Value` is ambiguous and the type cannot be resolved.
 
-The benefit of the _implicit_ format is simplicity. It's easier to read and edit when editing tweak files by hand.  
+The benefit of the _implicit_ format is simplicity. 
+It's easier to read and edit when working with tweak files by hand.  
 
 > **Record properties are always implicit**  
 > When working with records you can always use the _implicit_ format for properties, 
-> because all properties are predefined and the loader always knows the type of any property.
+> because all properties are predefined and the type of any property is known.
 
 ## Scalars
 
@@ -320,50 +323,50 @@ Omitted fields will have default values.
 _Native Type:_ `Quaternion`  
 _Field Type:_ `Float`
 
-| Value                                 | Mode       | Comment                                     |
-|:--------------------------------------|:-----------|:--------------------------------------------|
-| `{ i: 0.0, j: 0.0, k: -0.9, r: 0.4 }` | _Explicit_ | Full form explicitly defines the structure. |
-| `{ k: 0.1, r: 0.2 }`                  | _Implicit_ | Short form is allowed in an implicit mode.  |
+| Value                                 | Mode       | Comment                               |
+|:--------------------------------------|:-----------|:--------------------------------------|
+| `{ i: 0.0, j: 0.0, k: -0.9, r: 0.4 }` | _Explicit_ | Allowed in any context.               |
+| `{ k: 0.1, r: 0.2 }`                  | _Implicit_ | Allowed when the value type is known. |
 
 ### Euler Angles
 
 _Native Type:_ `EulerAngles`  
 _Field Type:_ `Float`
 
-| Value                                   | Mode       | Comment                                     |
-|:----------------------------------------|:-----------|:--------------------------------------------|
-| `{ roll: 30.0, pitch: 90.0, yaw: 0.0 }` | _Explicit_ | Full form explicitly defines the structure. |
-| `{ yaw: 150.0 }`                        | _Implicit_ | Short form is allowed in an implicit mode.  |
+| Value                                   | Mode       | Comment                               |
+|:----------------------------------------|:-----------|:--------------------------------------|
+| `{ roll: 30.0, pitch: 90.0, yaw: 0.0 }` | _Explicit_ | Allowed in any context.               |
+| `{ yaw: 150.0 }`                        | _Implicit_ | Allowed when the value type is known. |
 
 ### Vector3  
 
 _Native Type:_ `Vector3`  
 _Field Type:_ `Float`
 
-| Value                         | Mode       | Comment                                     |
-|:------------------------------|:-----------|:--------------------------------------------|
-| `{ x: 0.5, y: -0.8, z: 0.0 }` | _Explicit_ | Full form explicitly defines the structure. |
-| `{ z: 2.0 }`                  | _Implicit_ | Short form is allowed in an implicit mode.. |
+| Value                         | Mode       | Comment                                |
+|:------------------------------|:-----------|:---------------------------------------|
+| `{ x: 0.5, y: -0.8, z: 0.0 }` | _Explicit_ | Allowed in any context.                |
+| `{ z: 2.0 }`                  | _Implicit_ | Allowed when the value type is known.. |
 
 ### Vector2
 
 _Native Type:_ `Vector2`  
 _Field Type:_ `Float`
 
-| Value                  | Mode       | Comment                                     |
-|:-----------------------|:-----------|:--------------------------------------------|
-| `{ x: 20.0, y: 40.0 }` | _Explicit_ | Full form explicitly defines the structure. |
-| `{ x: 250.0 }`         | _Implicit_ | Short form is allowed in an implicit mode.  |
+| Value                  | Mode       | Comment                               |
+|:-----------------------|:-----------|:--------------------------------------|
+| `{ x: 20.0, y: 40.0 }` | _Explicit_ | Allowed in any context.               |
+| `{ x: 250.0 }`         | _Implicit_ | Allowed when the value type is known. |
 
 ### Color
 
 _Native Type:_ `Color`  
 _Field Type:_ `Uint8`
 
-| Value                                          | Mode       | Comment                                     |
-|:-----------------------------------------------|:-----------|:--------------------------------------------|
-| `{ red: 51, green: 102, blue: 0, alpha: 255 }` | _Explicit_ | Full form explicitly defines the structure. |
-| `{ red: 255, alpha: 127 }`                     | _Implicit_ | Short form is allowed in an implicit mode.  |
+| Value                                          | Mode       | Comment                               |
+|:-----------------------------------------------|:-----------|:--------------------------------------|
+| `{ red: 51, green: 102, blue: 0, alpha: 255 }` | _Explicit_ | Allowed in any context.               |
+| `{ red: 255, alpha: 127 }`                     | _Implicit_ | Allowed when the value type is known. |
 
 ## Arrays
 
@@ -397,7 +400,7 @@ Arrays are homogeneous, and the element type is defined by the first element.
 
 ### Array operations
 
-Existing and inherited arrays can be mutated instead of replaced. 
+Arrays can be mutated instead of replaced.
 
 #### Adding elements
 
@@ -427,23 +430,69 @@ Vehicle.vehicle_list.list:
 _Syntax:_ `!append-from {array}` `!prepend-from {array}`
 
 Add all elements from another array to the end or beginning of target array, discarding duplicates.
-The source array can be any flat or record property defined as `TweakDBID`.
+The source array can be any flat or record property.
 
 ```yaml
-Items.RiflePossibleScopesList:
-  itemPartList:
-    - !append-from Items.SniperPossibleScopesList.itemPartList
+Items.RiflePossibleScopesList.itemPartList:
+  - !append-from Items.SniperPossibleScopesList.itemPartList
 ```
 
 #### Removing elements
 
 _Syntax:_ `!remove {value}`
 
-Removes an element from target array.
+Remove an element from target array.
 
 ```yaml
-Items.w_silencer_01.statModifiers:
-  - !remove Items.SilencerBase_inline1
+Vehicle.vehicle_list.list:
+  - !remove Vehicle.v_sport1_herrera_outlaw_player
+```
+
+#### Replacing elements
+
+By combining removals and additions, you can effectively replace values: 
+
+```yaml
+Items.w_silencer_01:
+  statModifiers:
+    # Remove original modifier for StealthHitDamageMultiplier
+    - !remove Items.w_silencer_01_inline0
+    # Add your own modifier with desired values
+    - !append
+      $type: ConstantStatModifier
+      statType: BaseStats.StealthHitDamageMultiplier
+      modifierType: Additive
+      value: 3.0
+```
+
+### Inheritance
+
+When you create or clone a record, the new record inherits properties with already filled arrays.
+Array operations can be used to modify inherited arrays.
+These modifications can also be inherited:
+
+```yaml
+# Get stats from base ashura with extra iconic modifer
+Items.Weapon_A:
+  $base: Items.Base_Ashura
+  statModifiers:
+    - !append Quality.IconicItem
+
+# Get stats from Weapon_A with extra recovery modifer
+Items.Weapon_B:
+  $base: Items.Weapon_A
+  statModifiers: 
+    - !append
+      $type: ConstantStatModifier
+      statType: BaseStats.RecoilRecoveryTime
+      modifierType: Additive
+      value: -0.15
+
+# Get stats from Weapon_B but without iconic modifier from Weapon_A
+Items.Weapon_C:
+  $base: Items.Weapon_B
+  statModifiers:
+    - !remove Quality.IconicItem
 ```
 
 ## Anchors and aliases
@@ -451,7 +500,7 @@ Items.w_silencer_01.statModifiers:
 You can use anchors to repeat some definitions without the need for copy-paste: 
 
 ```yaml
-# Define the item addition for one vendor
+# Define item addition for one vendor
 Vendors.wat_lch_clothingshop_01: &AddToVendor
   itemStock:
     - !append
