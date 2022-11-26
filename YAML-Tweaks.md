@@ -67,22 +67,22 @@ To create a record you need to choose a non-existent name and use `$type` attrib
 to specify the type name:
 
 ```yaml
-Items.MyGlasses_01:
+Items.MyClothingItem:
   $type: Clothing
-  entityName: my_mod_item_01
-  appearanceName: my_mod_item_01_
-  displayName: MyMod-Glasses-01-Name
+  entityName: my_item
+  appearanceName: my_item_
+  displayName: My-Item-Name
 ```
 
 Unspecified properties will be filled with default values.
 
 The type name can be in any of the following forms:
 
-| Form        | Value                     | Comment                                          |
-|:------------|:--------------------------|:-------------------------------------------------|
-| Base name   | `Clothing`                | Used in tools such as WolvenKit and this loader. |
-| Script name | `Clothing_Record`         | Used in redscript.                               |
-| Native name | `gamedataClothing_Record` | Used in CET and RED4ext.                         |
+| Form        | Value                     | Comment                       |
+|:------------|:--------------------------|:------------------------------|
+| Base name   | `Clothing`                | Used in WolvenKit and REDmod. |
+| Script name | `Clothing_Record`         | Used in redscript.            |
+| Native name | `gamedataClothing_Record` | Used in CET and RED4ext.      |
 
 ### Cloning records
 
@@ -93,11 +93,11 @@ In this case, it's more convenient to clone an already existing record.
 To clone a record, you must use `$base` attribute to specify the name of the source record:
 
 ```yaml
-Items.MyGlasses_01:
+Items.MyClothingItem:
   $base: Items.GenericFaceClothing
-  entityName: my_mod_item_01
-  appearanceName: my_mod_item_01_
-  displayName: MyMod-Glasses-01-Name
+  entityName: my_item
+  appearanceName: my_item_
+  displayName: My-Item-Name
 ```
 
 ### Inline records
@@ -172,10 +172,10 @@ and must be used in contexts where the expected value type cannot be determined.
 This is an example of defining a flat of `CName` type using the _explicit_ format:
 
 ```yaml
-Tweak.variable: CName("Value")
+Example.variable: CName("Value")
 ```
 
-The result of this statement depends on what `Tweak.variable` is:
+The result of this statement depends on what `Example.variable` is:
 - If it exists and is of `CName` type, then new value will be assigned.
 - If it exists and is of different type, an error will be thrown that value is not compatible.
 - If it doesn't exist, then new flat of type `CName` will be created.
@@ -186,10 +186,10 @@ It can only be used when the expected type is known.
 This is a similar example using the _implicit_ format:
 
 ```yaml
-Tweak.variable: Value
+Example.variable: Value
 ```
 
-This statement also depends on what `Tweak.variable` is but the result is different:
+This statement also depends on what `Example.variable` is but the result is different:
 - If it exists and is of `CName` type, then `Value` will be treated as a name `CName("Value")`.
 - If it exists and is of `String` type, then `Value` will be treated as a string `"Value"`.
 - If it doesn't exist, an error will be thrown that `Value` is ambiguous and the type cannot be resolved.
@@ -249,24 +249,12 @@ _Native Type:_ `CName`
 
 | Value            | Mode       | Comment                                               |
 |:-----------------|:-----------|:------------------------------------------------------|
-| `None`           | _Explicit_ | Defines empty name.                                   |
 | `n"Thing"`       | _Explicit_ | Redscript style.                                      |
 | `CName("Thing")` | _Explicit_ | CET style.                                            |
+| `None`           | _Explicit_ | Special value to define empty name.                   |
 | `Thing`          | _Implicit_ | Unquoted text can be a name depending on the context. |
 
-### TweakDBID
-
-_Native Type:_ `TweakDBID`
-
-| Value                       | Mode       | Comment                                              |
-|:----------------------------|:-----------|:-----------------------------------------------------|
-| `None`                      | _Explicit_ | Defines empty ID.                                    |
-| `t"Package.Item"`           | _Explicit_ | Redscript style.                                     |
-| `TweakDBID("Package.Item")` | _Explicit_ | CET style.                                           |
-| `<TDBID:12AB56CD:1F>`       | _Explicit_ | Debug style using hash value.                        |
-| `Package.Item`              | _Implicit_ | Unquoted text can be an ID depending on the context. |
-
-### LocKey
+### Localization Key
 
 _Native Type:_ `gamedataLocKeyWrapper`
 
@@ -280,7 +268,7 @@ _Native Type:_ `gamedataLocKeyWrapper`
 | `Secondary-Loc-Key`           | _Implicit_ | Unquoted text can be a key depending on the context.    |
 | `12345`                       | _Implicit_ | Unquoted integer can be a key depending on the context. |
 
-### Resource
+### Resource Reference
 
 _Native Type:_ `raRef:CResource`
 
@@ -292,25 +280,37 @@ _Native Type:_ `raRef:CResource`
 | `path\to\resource.ext`           | _Implicit_ | Unquoted text can be a path depending on the context.    |
 | `123456789`                      | _Implicit_ | Unquoted integer can be a hash depending on the context. |
 
-> **Resource path delimiters**  
-> The path can use backslashes `\`, double backslashes `\\`, and slashes `/`.  
+> **Resource paths**  
+> The path can use backslashes `\`, double backslashes `\\`, or slashes `/`.  
 > For example, all of these paths are valid and equal:
 > - `path\to\resource.ext`
 > - `path\\to\\resource.ext` 
 > - `path/to/resource.ext`
+
+### Foreign Key
+
+_Native Type:_ `TweakDBID`
+
+| Value                       | Mode       | Comment                                              |
+|:----------------------------|:-----------|:-----------------------------------------------------|
+| `t"Package.Item"`           | _Explicit_ | Redscript style.                                     |
+| `TweakDBID("Package.Item")` | _Explicit_ | CET style.                                           |
+| `<TDBID:12AB56CD:1F>`       | _Explicit_ | Debug style using hash value.                        |
+| `None`                      | _Explicit_ | Special value to define empty ID.                    |
+| `Package.Item`              | _Implicit_ | Unquoted text can be an ID depending on the context. |
 
 ## Structures
 
 Structures can be defined in one line using curly braces:
 
 ```yaml
-Tweak.struct: { foo: 1, bar: 2 }
+Example.struct: { foo: 1, bar: 2 }
 ```
 
 Or multiline:
 
 ```yaml
-Tweak.struct:
+Example.struct:
   foo: 1
   bar: 2
 ```
@@ -373,13 +373,13 @@ _Field Type:_ `Uint8`
 Arrays can be defined in one line using brackets:
 
 ```yaml
-Tweak.array: [ First, Second, Third ]
+Example.array: [ First, Second, Third ]
 ```
 
 Or multiline:
 
 ```yaml
-Tweak.array:
+Example.array:
   - First 
   - Second
   - Third
@@ -387,7 +387,7 @@ Tweak.array:
 
 ### Element types
 
-Array elements can be of any [scalar](#scalars) or [structure](#structures) type.
+Array can be of any [scalar](#scalars) or [structure](#structures) type.
 Arrays are homogeneous, and the element type is defined by the first element.
 
 | Value                      | Mode       | Comment                                                           |
@@ -457,7 +457,7 @@ Items.w_silencer_01:
   statModifiers:
     # Remove original modifier for StealthHitDamageMultiplier
     - !remove Items.w_silencer_01_inline0
-    # Add your own modifier with desired values
+    # Add new modifier with desired values
     - !append
       $type: ConstantStatModifier
       statType: BaseStats.StealthHitDamageMultiplier
@@ -467,7 +467,7 @@ Items.w_silencer_01:
 
 ### Inheritance
 
-When you create or clone a record, the new record inherits properties with already filled arrays.
+The new record inherits properties with already filled arrays.
 Array operations can be used to modify inherited arrays.
 These modifications can also be inherited:
 
