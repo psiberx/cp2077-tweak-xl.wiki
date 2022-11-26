@@ -1,4 +1,4 @@
-1. [Introduction](/psiberx/cp2077-tweak-xl/wiki/Introduction)
+1. [TweakDB](/psiberx/cp2077-tweak-xl/wiki/TweakDB)
 2. [YAML Tweaks](/psiberx/cp2077-tweak-xl/wiki/YAML-Tweaks)
 3. [RED Tweaks](/psiberx/cp2077-tweak-xl/wiki/RED-Tweaks)
 4. [Script Extensions](/psiberx/cp2077-tweak-xl/wiki/Script-Extensions)
