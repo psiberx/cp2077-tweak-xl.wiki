@@ -16,7 +16,7 @@ and can be organized using subdirectories.
 
 ## Packages 
 
-A tweak file can define a package name, acting as a namespace for [groups](#groups), 
+Tweak file can define the package name that acts as the namespace for the [groups](#groups), 
 and import other packages to look for groups in:
 
 ```
@@ -53,14 +53,14 @@ Attacks.GenjiReflect : Attacks.BaseExplosion
 Groups can act as a namespace for [flats](#flats) or define [records](#records):
 
 ```
-// Create flat GroupExample.value
-GroupExample
+// Create flat named MyGroup.value
+MyGroup
 {
     int value = 1;
 }
 
-// Create record RecordExample of type Vehicle
-RecordExample : Vehicle
+// Create record named MyRecord of type Vehicle
+MyRecord : Vehicle
 {
     type = "Vehicle.Car";
     model = "Vehicle.Turbo";
@@ -73,7 +73,7 @@ Flats can be [scalars](#scalars), [structures](#structures) or [arrays](#arrays)
 
 ### Editing flats
  
-To assign a value to an existing flat, you must use the group and flat name:
+To assign a value to an existing flat, you need the group name and flat name:
 
 ```
 PreventionSystem.setup
@@ -84,7 +84,7 @@ PreventionSystem.setup
 
 ### Creating flats
 
-To define a new flat, you must use the group and flat name with a type declaration:
+To define a new flat, you must add type declaration:
 
 ```
 MySystem
@@ -100,7 +100,7 @@ This will create two flats `MySystem.triggerState` and `MySystem.probabilities`.
 
 ### Editing records
 
-To change the properties of an existing record, you must use the record name to refer it: 
+To change the properties of an existing record, you must use the record name: 
 
 ```
 Vehicle.v_standard2_archer_bandit_player
@@ -112,7 +112,7 @@ Vehicle.v_standard2_archer_bandit_player
 
 ### Creating records
 
-To create a record, you must add a record type declaration for the group:
+To create a record, you must add a record type declaration:
 
 ```
 Items.MyClothingItem : Clothing
