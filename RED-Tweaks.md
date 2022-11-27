@@ -7,7 +7,7 @@ This approach ensures compatibility and maintainability:
 - Allows different mods to modify the same records, and in some cases even the same properties
 - Makes mods more prepared for game updates, sometimes not requiring any changes
 
-With full syntax support, you can use the REDmod source as a reference 
+With full syntax support, you can use the REDmod sources as a reference 
 and copy-paste definitions from it. But you shouldn't use entire files as is.
 
 Tweak files can have any name and must have a `.tweak` extension, 
@@ -135,7 +135,7 @@ The type name can be in any of the following forms:
 
 ### Cloning records
 
-To clone a record, you must use the other record name instead of type declaration:
+To clone a record, you must use the other record name instead of type:
 
 ```
 Items.MyClothingItem : Items.GenericFaceClothing
