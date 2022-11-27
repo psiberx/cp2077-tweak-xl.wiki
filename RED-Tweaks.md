@@ -385,7 +385,7 @@ Arrays can be mutated instead of replaced using operators `+=` and `-=`.
 ```
 Items.w_silencer_01
 {
-    // Remove original modifiers
+    // Remove some original modifiers
     statModifiers -=
     [
         "Items.SilencerBase_inline1",
