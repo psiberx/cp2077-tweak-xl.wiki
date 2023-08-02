@@ -513,6 +513,28 @@ Vendors.wat_nid_clothingshop_01: *AddToVendor
 Vendors.wbr_jpn_clothingshop_01: *AddToVendor
 ```
 
+## Templates
+
+To repeat one definition multiple times you must set `$instances` attribute to an array of data for each copy
+and use placeholders for data substitutions:
+
+```yaml
+Items.my_item_${color}:
+  $instances:
+    - { color: black, icon: slot_1 }
+    - { color: white, icon: slot_2 }
+    - { color: red, icon: slot_3 }
+  $base: Items.GenericHeadClothing
+  entityName: my_item
+  appearanceName: my_item!${color}
+  displayName: my_item_${color}_name
+  icon:
+    atlasResourcePath: mod\icons\my_item.inkatlas
+    atlasPartName: ${icon}
+```
+
+Templates can be used only at the top level of tweak file.
+
 ## Magic tweaks
 
 ### Localization keys
