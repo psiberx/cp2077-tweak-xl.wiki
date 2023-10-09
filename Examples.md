@@ -19,7 +19,7 @@ Vendors.wat_lch_clothingshop_01:
   itemStock:
     - !append
       item: Items.MyGlasses_01
-      quantity: [ Vendors.IsPresent ]
+      quantity: [ Vendors.Always_Present ]
 ```
 
 ### Make sniper and rifle scopes attachable to handguns
