@@ -30,7 +30,7 @@ Flats that don't belong to any record also called _free flats_.
 
 A `TweakDBID` value identifies a flat or record.
 It's used as a _foreign key_ to define relationships between records.
-It represented as a hash of the flat or record name.
+It's represented as a hash of the flat or record name.
 TweakDB doesn't have access to the original names at runtime 
 and operates with hashed IDs only.
 
