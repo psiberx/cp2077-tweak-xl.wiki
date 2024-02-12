@@ -40,4 +40,4 @@ TweakXL allows mods modify TweakDB using:
 
 - [YAML Tweaks](https://github.com/psiberx/cp2077-tweak-xl/wiki/YAML-Tweaks) – A proprietary TweakXL file format
 - [RED Tweaks](https://github.com/psiberx/cp2077-tweak-xl/wiki/RED-Tweaks) – An original REDengine / REDmod file format
-- [Scripts](https://github.com/psiberx/cp2077-tweak-xl/wiki/Script-Extensions) – With new API added by TweakXL
+- [Scripts](https://github.com/psiberx/cp2077-tweak-xl/wiki/Script-Extensions) – A new API added by TweakXL
