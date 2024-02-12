@@ -5,7 +5,7 @@ It contains static information about characters, items, AI behavior, etc.
 
 At runtime it consists of _flats_ and _records_.
 
-Flats store a single value of one of the next types:
+A flat stores a single value of one of the next types:
 
 - Scalar
   * `Int32`
