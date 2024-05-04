@@ -36,7 +36,7 @@ and operates with hashed IDs only.
 
 ## Modding TweakDB
 
-TweakXL allows mods modify TweakDB using:
+TweakXL allows you to modify TweakDB with:
 
 - [YAML Tweaks](https://github.com/psiberx/cp2077-tweak-xl/wiki/YAML-Tweaks) – A proprietary TweakXL file format
 - [RED Tweaks](https://github.com/psiberx/cp2077-tweak-xl/wiki/RED-Tweaks) – An original REDengine / REDmod file format
