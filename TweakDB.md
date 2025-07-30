@@ -12,8 +12,8 @@ A flat stores a single value of one of the next types:
   * `Float`
   * `Bool`
   * `String`
-  * `CName` (string constant)
-  * `TweakDBID` (flat or record ID)
+  * `CName`
+  * `TweakDBID`
   * `gamedataLocKeyWrapper` (localization key)
   * `raRef:CResource` (resource path)
 - Structure
